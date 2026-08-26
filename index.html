@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f2f1ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)" />
+
+  <title>Abhyudai Shrivastava</title>
+  <meta
+    name="description"
+    content="Abhyudai Shrivastava is an AI/ML Engineer at Technosys building RAG pipelines, local LLM inference, medical imaging models, and full-stack AI products."
+  />
+  <meta name="author" content="Abhyudai Shrivastava" />
+  <link rel="canonical" href="https://itsabhyudai.github.io/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abhyudai Shrivastava" />
+  <meta
+    property="og:description"
+    content="RAG pipelines, local LLM inference, medical imaging models, and full-stack AI products."
+  />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/118673359?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <script>
+    // Resolve the theme before first paint so the page never flashes.
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
