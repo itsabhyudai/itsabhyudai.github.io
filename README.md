@@ -4,7 +4,7 @@ Personal site for **Abhyudai Shrivastava**, AI/ML Engineer — RAG pipelines,
 local LLM inference, medical imaging models, and the services that carry them
 to production.
 
-🔗 **[itsabhyudai.github.io](https://itsabhyudai.github.io/)**
+🔗 **[itsabhyudai.github.io/portfolio](https://itsabhyudai.github.io/portfolio/)**
 
 ---
 
@@ -103,10 +103,24 @@ src/
 
 ## Deploying
 
+Pushes to `main` build and deploy automatically via
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) to GitHub
+Pages. In the repo's **Settings → Pages**, set **Source** to
+**GitHub Actions** (one-time setup).
+
+This repo is served as a **project page** — `itsabhyudai.github.io/portfolio/`,
+not the root domain — so [`vite.config.js`](vite.config.js) sets
+`base: '/portfolio/'`. Every root-absolute asset reference in the app (the
+favicon, the résumé PDF, `og:url`, etc.) depends on that base being correct;
+if the repo is ever renamed, update `base` to match, or the build will
+404 on its own JS/CSS bundle and render a blank white screen.
+
+To deploy manually instead:
+
 ```bash
 npm run build
 ```
 
-Publish the generated `dist/` directory to any static host. On GitHub Pages,
-serve it from the `gh-pages` branch or a `/docs` folder — no extra
-configuration needed, since routing is hash-based.
+Publish the generated `dist/` directory to any static host that serves it
+at `/portfolio/` (or update `base` in `vite.config.js` to match wherever
+it's actually hosted).

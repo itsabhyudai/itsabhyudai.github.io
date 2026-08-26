@@ -11,7 +11,9 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/itsabhyudai",
   github: "https://github.com/itsabhyudai",
   avatar: "https://avatars.githubusercontent.com/u/118673359?v=4",
-  resume: "/abhyudai-shrivastava-resume.pdf",
+  // BASE_URL carries the /portfolio/ GitHub Pages prefix — a root-absolute
+  // path here would 404 once the app is built and deployed.
+  resume: `${import.meta.env.BASE_URL}abhyudai-shrivastava-resume.pdf`,
   tagline: "I build LLM systems that ship.",
   bio: "AI/ML Engineer at Technosys. I work across the whole stack of an AI product — RAG pipelines and local LLM inference on one end, FastAPI services and React interfaces on the other.",
 };
