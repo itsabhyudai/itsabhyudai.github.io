@@ -1,4 +1,5 @@
 import { profile } from "../data/site";
+import DecodeText from "../components/fx/DecodeText";
 
 const ROWS = [
   { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
@@ -12,7 +13,9 @@ export default function Contact() {
   return (
     <main className="page-main">
       <header className="page-header">
-        <h1 className="page-title">Contact</h1>
+        <h1 className="page-title">
+          <DecodeText text="Contact" perChar={55} />
+        </h1>
         <p className="page-lede">
           I'm open to AI/ML engineering roles and interesting collaborations —
           based in {profile.location}, and open to relocation. Email is the

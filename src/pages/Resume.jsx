@@ -1,4 +1,5 @@
 import { education, experience, profile, skillGroups } from "../data/site";
+import DecodeText from "../components/fx/DecodeText";
 
 // "Aug 2026 — Present" -> ["Aug 2026", "Present"]
 function splitRange(duration) {
@@ -10,7 +11,9 @@ export default function Resume() {
   return (
     <main className="page-main">
       <header className="page-header">
-        <h1 className="page-title">Resume</h1>
+        <h1 className="page-title">
+          <DecodeText text="Resume" perChar={55} />
+        </h1>
         <p className="page-lede">
           {profile.role} building RAG pipelines, local LLM inference, and medical
           imaging models — plus the FastAPI and React surfaces that carry them to

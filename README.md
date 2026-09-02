@@ -30,11 +30,30 @@ dashboard look:
 | Framework | React 19 + Vite 7                                 |
 | Routing   | React Router 7 (`HashRouter`)                     |
 | Styling   | CSS custom properties on a Tailwind base          |
+| Motion    | Lenis (momentum scroll) + Framer Motion (Pipeline scroll-scrub) + hand-rolled canvas/rAF effects |
 | Icons     | lucide-react + inline brand SVGs                  |
 | Fonts     | Bricolage Grotesque · Newsreader · JetBrains Mono |
 
-No animation library, no CSS-in-JS, no component framework — the entire design
-system lives in a single stylesheet.
+The home page is built as an inference pipeline you scroll through —
+ingest → embed → retrieve → generate → ship — with a cursor-reactive node
+field behind the hero, name text that decodes in like streaming tokens, and
+count-up metrics pulled from shipped projects. Every effect is gated on
+`prefers-reduced-motion`, and every scroll reveal is armed only once JS runs
+(`.js .reveal`), so a script failure never leaves content hidden.
+
+### Effect components (`src/components/fx/`)
+
+| File            | What it does                                                    |
+| --------------- | -------------------------------------------------------------- |
+| `NodeField.jsx` | Canvas vector-space background; nodes lean toward the pointer  |
+| `DecodeText.jsx`| Scramble-then-lock text, fires once on scroll into view        |
+| `Counter.jsx`   | Count-up number, fires once on scroll into view                |
+| `Reveal.jsx`    | CSS fade/lift on first viewport entry (IntersectionObserver)   |
+| `Intro.jsx`     | One-per-session boot overlay; skippable, `sessionStorage`      |
+
+`src/components/Pipeline.jsx` is the scroll-scrubbed five-stage rail.
+`src/data/pipeline.js` holds the stage narration and the metric numbers —
+edit copy there, same as `site.js` for everything else.
 
 ## Quick start
 
@@ -73,16 +92,22 @@ src/
   components/
     Header.jsx     Fixed header, nav, theme toggle, mobile slide menu
     Footer.jsx     Identity, Explore links, Connect icons
-    Layout.jsx     Shell + scroll-to-top on route change
+    Layout.jsx     Shell + SmoothScroll + Intro + scroll-reset on route change
+    Pipeline.jsx   Scroll-scrubbed five-stage inference rail
+    fx/            NodeField · DecodeText · Counter · Reveal · Intro
     ui/
       BrandIcons.jsx
   pages/
-    Home.jsx       Hero + latest work
+    Home.jsx       Hero → pipeline → metrics → deployed work → beliefs → track record → CTA
     About.jsx      Long-form bio
     Resume.jsx     Experience timeline, education, skills
-    Work.jsx       Full project index
+    Work.jsx       Full project index as "deployed models"
     Contact.jsx    Contact channels
-  data/site.js     Single source of content
+  data/
+    site.js        Single source of content (profile, experience, projects, skills…)
+    pipeline.js    Pipeline stage narration + metric numbers
+  lib/
+    SmoothScroll.jsx / lenisContext.js   Lenis provider + hook
   index.css        Design tokens + every component class
 ```
 

@@ -1,10 +1,13 @@
 import { achievements, education, profile } from "../data/site";
+import DecodeText from "../components/fx/DecodeText";
 
 export default function About() {
   return (
     <main className="page-main">
       <header className="page-header">
-        <h1 className="page-title">About</h1>
+        <h1 className="page-title">
+          <DecodeText text="About" perChar={55} />
+        </h1>
       </header>
 
       <article className="prose">
