@@ -157,14 +157,6 @@ export default function LinkedIn() {
           </div>
         </Section>
 
-        {/* activity */}
-        <Section title="Activity">
-          <p className="lk-follow">{li.followers}</p>
-          <p className="lk-p lk-muted">
-            {li.name.split(" ")[0]} hasn&rsquo;t posted lately. Recent posts and comments will show up here.
-          </p>
-        </Section>
-
         {/* experience */}
         <Section title="Experience">
           {li.experience.map((x) => (
