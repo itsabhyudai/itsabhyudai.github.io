@@ -1,3 +1,12 @@
+import {
+  AcademicCapIcon,
+  BriefcaseIcon,
+  ChatBubbleLeftRightIcon,
+  CpuChipIcon,
+  IdentificationIcon,
+  TrophyIcon,
+  WrenchScrewdriverIcon,
+} from "@heroicons/react/24/outline";
 // Every note shown in the Notes app (desktop and mobile) is built here from
 // `site.js`, so content lives in one place.
 import {
@@ -13,7 +22,7 @@ import {
 export const notes = [
   {
     slug: "about-me",
-    emoji: "👋",
+    Icon: IdentificationIcon,
     title: "about me",
     group: "Pinned",
     daysAgo: 0,
@@ -21,7 +30,7 @@ export const notes = [
     blocks: [
       {
         type: "p",
-        text: `Hi, I'm ${profile.firstName}. I'm an ${profile.role} at ${profile.company}, building production Generative AI applications — LLM pipelines, RAG systems and AI agents.`,
+        text: `Hi, I'm ${profile.firstName}. I'm an ${profile.role} at ${profile.company}, building production Generative AI applications: LLM pipelines, RAG systems and AI agents.`,
       },
       {
         type: "p",
@@ -32,8 +41,8 @@ export const notes = [
         type: "list",
         items: [
           "LLM applications with multi-model support (OpenAI, Claude, Gemini) and fallbacks",
-          "RAG pipelines — ingestion, embeddings, vector search, grounded answers",
-          "Guardrails — structured outputs, confidence scoring, human-in-the-loop review",
+          "RAG pipelines: ingestion, embeddings, vector search, grounded answers",
+          "Guardrails: structured outputs, confidence scoring, human-in-the-loop review",
           "FastAPI backends and React interfaces that carry the model to the user",
         ],
       },
@@ -51,7 +60,7 @@ export const notes = [
   },
   {
     slug: "experience",
-    emoji: "💼",
+    Icon: BriefcaseIcon,
     title: "experience",
     group: "Today",
     daysAgo: 0,
@@ -66,7 +75,7 @@ export const notes = [
   },
   {
     slug: "projects",
-    emoji: "🛠️",
+    Icon: WrenchScrewdriverIcon,
     title: "projects",
     group: "Today",
     daysAgo: 0,
@@ -86,7 +95,7 @@ export const notes = [
   },
   {
     slug: "skills",
-    emoji: "🧠",
+    Icon: CpuChipIcon,
     title: "skills",
     group: "Previous 7 Days",
     daysAgo: 3,
@@ -98,7 +107,7 @@ export const notes = [
   },
   {
     slug: "certifications",
-    emoji: "🏅",
+    Icon: TrophyIcon,
     title: "certifications",
     group: "Previous 7 Days",
     daysAgo: 5,
@@ -106,13 +115,13 @@ export const notes = [
     blocks: [
       {
         type: "list",
-        items: certifications.map((c) => `${c.title} — ${c.issuer}, ${c.date}`),
+        items: certifications.map((c) => `${c.title}, ${c.issuer}, ${c.date}`),
       },
     ],
   },
   {
     slug: "education",
-    emoji: "🎓",
+    Icon: AcademicCapIcon,
     title: "education & community",
     group: "Previous 30 Days",
     daysAgo: 14,
@@ -126,13 +135,13 @@ export const notes = [
       { type: "h", text: "beyond the classroom" },
       {
         type: "list",
-        items: achievements.map((a) => `${a.title} — ${a.detail}`),
+        items: achievements.map((a) => `${a.title}: ${a.detail}`),
       },
     ],
   },
   {
     slug: "contact",
-    emoji: "💬",
+    Icon: ChatBubbleLeftRightIcon,
     title: "contact",
     group: "Older",
     daysAgo: 45,
@@ -140,7 +149,7 @@ export const notes = [
     blocks: [
       {
         type: "p",
-        text: `I'm open to AI engineering roles and interesting collaborations — based in ${profile.location}, ${profile.availability.toLowerCase()}. Email is the fastest way to reach me.`,
+        text: `I'm open to AI engineering roles and interesting collaborations. I'm based in ${profile.location}, ${profile.availability.toLowerCase()}. Email is the fastest way to reach me.`,
       },
       {
         type: "links",

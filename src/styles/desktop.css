@@ -1,0 +1,501 @@
+/* macOS desktop shell: wallpaper area, file icons, menu bar, Control Centre, windows, dock. */
+
+/* ---------- desktop ---------- */
+
+.desktop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--text);
+  transition: background 0.4s;
+}
+
+.desktop-area {
+  position: absolute;
+  top: var(--menubar-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.desk-icons {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.desk-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 84px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.desk-icon.is-selected {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.desk-icon-name {
+  font-size: 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  word-break: break-all;
+}
+
+.desk-icon.is-selected .desk-icon-name {
+  background: var(--accent);
+  border-radius: 4px;
+  padding: 0 4px;
+  text-shadow: none;
+}
+
+/* file glyph used on desktop + Finder */
+.file-glyph {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 56px;
+  border-radius: 4px 12px 4px 4px;
+  background: linear-gradient(180deg, #ffffff, #e5e5ea);
+  color: #8e8e93;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.file-glyph svg {
+  width: 22px;
+  height: 22px;
+}
+
+.file-ext {
+  position: absolute;
+  bottom: 6px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #8e8e93;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.file-md .file-ext {
+  background: #0a84ff;
+}
+
+.file-pdf .file-ext {
+  background: #e5463b;
+}
+
+.file-glyph.is-small {
+  width: 16px;
+  height: 20px;
+  border-radius: 2px 5px 2px 2px;
+  box-shadow: none;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.file-glyph.is-small svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- menu bar ---------- */
+
+.menubar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--menubar-h);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  background: var(--chrome);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.mb-left,
+.mb-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.mb-right {
+  gap: 12px;
+  padding-right: 4px;
+}
+
+.mb-menu {
+  position: relative;
+}
+
+.mb-item {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.mb-item:hover,
+.mb-item.is-open {
+  background: var(--panel-strong);
+}
+
+.mb-static {
+  cursor: default;
+}
+
+.mb-static:hover {
+  background: none;
+}
+
+.mb-bold {
+  font-weight: 700;
+}
+
+.mb-dropdown {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  min-width: 230px;
+  padding: 5px;
+  border-radius: 9px;
+  background: var(--popover);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--win-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+.mb-dropdown--right {
+  left: auto;
+  right: 0;
+}
+
+.mb-dropdown > button,
+.mb-dropdown > a {
+  text-align: left;
+  padding: 4px 10px;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.mb-dropdown > button:hover,
+.mb-dropdown > a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.mb-dropdown hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 5px 6px;
+}
+
+.mb-clock {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Control Centre */
+.cc {
+  width: 300px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cc-tile,
+.cc-wide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--panel-strong);
+  text-align: left;
+}
+
+.cc-tile svg,
+.cc-wide > svg {
+  flex: none;
+  padding: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--panel-strong);
+}
+
+.cc-tile.is-on svg {
+  background: var(--accent);
+  color: #fff;
+}
+
+.cc-tile span,
+.cc-wide span {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+
+.cc small {
+  font-weight: 400;
+  color: var(--text-dim);
+  font-size: 11px;
+}
+
+.cc-slider input {
+  flex: 1;
+  accent-color: #fff;
+}
+
+.cc-link {
+  padding: 6px 10px;
+  text-align: left;
+  border-radius: 6px;
+}
+
+.cc-link:hover {
+  background: var(--panel-strong);
+}
+
+/* ---------- windows ---------- */
+
+.window {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--win-bg);
+  border: 1px solid var(--win-border);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 22px 70px rgba(0, 0, 0, 0.5);
+}
+
+.window:not(.is-focused) {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.window.is-max {
+  border-radius: 0;
+}
+
+.window-bar {
+  position: relative;
+  flex: none;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--win-bar);
+  border-bottom: 1px solid var(--hairline);
+  cursor: default;
+  user-select: none;
+  touch-action: none;
+}
+
+.window-title {
+  font-weight: 600;
+  color: var(--text-dim);
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.window.is-focused .window-title {
+  color: var(--text);
+}
+
+.traffic {
+  position: absolute;
+  left: 13px;
+  display: flex;
+  gap: 8px;
+}
+
+.tl {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #8e8e93;
+  opacity: 0.55;
+}
+
+.window.is-focused .tl {
+  opacity: 1;
+}
+
+.window.is-focused .tl-close {
+  background: #ff5f57;
+}
+
+.window.is-focused .tl-min {
+  background: #febc2e;
+}
+
+.window.is-focused .tl-max {
+  background: #28c840;
+}
+
+.window-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.window-body > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+/* ---------- app tiles & dock ---------- */
+
+.app-tile {
+  display: inline-flex;
+  flex: none;
+}
+
+.mac-icon {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.mac-folder {
+  width: 56px;
+  height: 46px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+}
+
+.finder-folder-sm.mac-folder {
+  width: 18px;
+  height: 15px;
+}
+
+.dock-wrap {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+}
+
+.dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 68px;
+  margin: 0;
+  padding: 8px 10px;
+  list-style: none;
+  border-radius: 20px;
+  background: rgba(60, 60, 70, 0.38);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dock-item > button {
+  display: block;
+}
+
+.dock-icon {
+  position: relative;
+  display: block;
+}
+
+.dock-icon > .app-tile {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.dock-badge {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+}
+
+.dock-dot {
+  width: 4px;
+  height: 4px;
+  margin-top: 3px;
+  border-radius: 50%;
+}
+
+.dock-dot.is-on {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.dock-tip {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(40, 40, 46, 0.9);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+.dock-item:hover .dock-tip {
+  opacity: 1;
+}
+
+.dock-sep {
+  width: 1px;
+  align-self: stretch;
+  margin: 4px 2px 10px;
+  background: rgba(255, 255, 255, 0.25);
+}

@@ -1,0 +1,35 @@
+/* Entry stylesheet. Files are imported in cascade order: later files may
+   override earlier ones, so add new rules to the file for that area rather
+   than reordering these imports. Fonts are loaded from index.html. */
+@import "tailwindcss";
+
+/* foundation */
+@import "./base.css";
+
+/* macOS desktop shell */
+@import "./desktop.css";
+@import "./shared.css";
+
+/* apps */
+@import "./apps/notes.css";
+@import "./apps/terminal.css";
+@import "./apps/finder.css";
+@import "./apps/textedit.css";
+@import "./apps/preview.css";
+@import "./apps/mail.css";
+@import "./apps/claude.css";
+@import "./apps/messages.css";
+@import "./apps/photos.css";
+@import "./apps/music.css";
+@import "./apps/settings.css";
+
+/* system UI that sits on top of apps */
+@import "./window-chrome.css";
+@import "./menus.css";
+@import "./dialogs.css";
+@import "./power.css";
+@import "./reduced-motion.css";
+
+/* LinkedIn app and the iPhone layout (scoped under .lk-* / .ios) */
+@import "./apps/linkedin.css";
+@import "./mobile.css";

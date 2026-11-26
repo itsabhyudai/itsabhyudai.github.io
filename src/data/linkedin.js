@@ -2,10 +2,10 @@
 // copied section by section. Update this file when the profile changes.
 //
 // Profile photo / banner: drop `photo.jpg` and/or `banner.jpg` (or .png/.webp)
-// into the /linkedin folder at the project root and they are used
+// into src/assets/linkedin/ and they are used
 // automatically. Otherwise the GitHub avatar and a plain banner are shown.
 
-const media = import.meta.glob("/linkedin/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}", {
+const media = import.meta.glob("../assets/linkedin/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}", {
   eager: true,
   query: "?url",
   import: "default",
@@ -115,7 +115,7 @@ export const li = {
       school: "St. Xavier's High School, Patna",
       degree: "Matriculation",
       dates: "Apr 2010 – Jul 2020",
-      text: "Best Student Award — I received the Best Student Award for the academic year 2018-2019. INCA National Map Quiz — Participated in the National Map Quiz organized by Indian National Cartographic Association (INCA).",
+      text: "Best Student Award: I received the Best Student Award for the academic year 2018-2019. INCA National Map Quiz: Participated in the National Map Quiz organized by Indian National Cartographic Association (INCA).",
     },
   ],
 

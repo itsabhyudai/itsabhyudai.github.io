@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
-import { WindowManagerProvider } from "./os/WindowManager";
-import Desktop from "./os/Desktop";
-import Phone from "./os/ios/Phone";
+import { WindowManagerProvider } from "./core/WindowManager";
+import Desktop from "./desktop/Desktop";
+import Phone from "./mobile/Phone";
 
 const QUERY = "(max-width: 767px)";
 const subscribe = (cb) => {

@@ -3,15 +3,15 @@
 export const threads = [
   {
     id: "recruiter",
-    name: "A Recruiter 👀",
+    name: "A Recruiter",
     initials: "AR",
     time: "11:41 AM",
     pinned: true,
     messages: [
       { me: false, text: "hi! saw your RAG project on GitHub. is the per-user Pinecone namespace thing your idea?" },
-      { me: true, text: "yes 🙂 it makes user isolation and deletion one clean operation" },
+      { me: true, text: "yes, it makes user isolation and deletion one clean operation" },
       { me: false, text: "love that. are you open to a quick chat this week?" },
-      { me: true, text: "always. my email is in the dock — well, in Mail. well, it's itsabhyudai@gmail.com" },
+      { me: true, text: "always. my email is in the dock. well, in Mail. well, it's itsabhyudai@gmail.com" },
     ],
   },
   {
@@ -46,7 +46,7 @@ export const threads = [
     initials: "LL",
     time: "Yesterday",
     messages: [
-      { me: false, text: "here's your answer, with three citations 📚" },
+      { me: false, text: "here's your answer, with three citations" },
       { me: true, text: "two of those papers don't exist" },
       { me: false, text: "they exist in spirit" },
       { me: true, text: "this is exactly why my answers are grounded in the retrieved context only" },
@@ -64,19 +64,7 @@ export const threads = [
       { me: true, text: "and snacks." },
     ],
   },
-  {
-    id: "json",
-    name: "JSON Parser",
-    initials: "JP",
-    time: "Tuesday",
-    messages: [
-      { me: false, text: "Unexpected token '`' at position 0" },
-      { me: true, text: "the model wrapped it in markdown again didn't it" },
-      { me: false, text: "```json" },
-      { me: true, text: "schema validation + retry it is" },
-    ],
-  },
 ];
 
 export const autoReply =
-  "thanks for the message! this is a demo inbox, so I won't see it here — email me at itsabhyudai@gmail.com and I'll reply for real.";
+  "thanks for the message! this is a demo inbox, so I won't see it here. email me at itsabhyudai@gmail.com and I'll reply for real.";

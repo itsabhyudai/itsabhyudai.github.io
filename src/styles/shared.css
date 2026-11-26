@@ -1,0 +1,112 @@
+/* Buttons and small pieces shared by every app. */
+
+/* ---------- shared bits ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn:hover {
+  filter: brightness(1.1);
+}
+
+.btn-ghost {
+  background: var(--panel-strong);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.notes-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--panel-strong);
+  color: var(--text-dim);
+}
+
+.notes-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+
+.finder-group {
+  padding: 12px 8px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+.finder-link,
+.music-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  text-align: left;
+}
+
+.finder-link.is-active,
+.music-link.is-active {
+  background: var(--panel-strong);
+}
+
+.finder-link svg {
+  color: var(--accent);
+}
+
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 12px;
+}
+
+.note-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--panel-strong);
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+/* Heroicons used inline with text (note titles, playlists, links). */
+.hi {
+  flex: none;
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.18em;
+}
+
+.hi-sm {
+  width: 0.85em;
+  height: 0.85em;
+  vertical-align: -0.05em;
+  opacity: 0.8;
+}
+
+.note-title-icon {
+  color: var(--link);
+}
+
+.spot-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+}

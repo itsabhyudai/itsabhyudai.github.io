@@ -1,0 +1,152 @@
+/* Menu-bar dropdowns and the desktop right-click menu. */
+
+/* ---------- menus ---------- */
+
+.mi {
+  display: grid;
+  grid-template-columns: 14px 1fr auto;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 3px 10px 3px 4px;
+  border-radius: 5px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.mi:not(:disabled):hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.mi:disabled {
+  opacity: 0.4;
+}
+
+.mi-kbd {
+  margin-left: 24px;
+  color: var(--text-dim);
+  font-size: 12px;
+}
+
+.mi:not(:disabled):hover .mi-kbd {
+  color: #fff;
+}
+
+.mi-check {
+  font-size: 11px;
+}
+
+.mb-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.mb-batt {
+  position: relative;
+  width: 24px;
+  height: 11px;
+  padding: 1.5px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  opacity: 0.9;
+}
+
+.mb-batt::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 3px;
+  width: 1.5px;
+  height: 3px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+}
+
+.mb-batt span {
+  display: block;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.mb-pop-note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  font-weight: 600;
+  min-width: 220px;
+}
+
+.mb-pop-note small {
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.cc-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.cc-block .cc-tile {
+  background: transparent;
+  padding: 4px;
+}
+
+.cc-tile--tall {
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.cc-slider {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.cc-slider input {
+  width: 100%;
+}
+
+/* ---------- desktop context menu ---------- */
+
+.ctx {
+  position: fixed;
+  z-index: 1500;
+  min-width: 220px;
+  padding: 5px;
+  border-radius: 9px;
+  background: var(--popover);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid var(--win-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+.ctx button {
+  padding: 4px 10px;
+  border-radius: 5px;
+  text-align: left;
+}
+
+.ctx button:not(:disabled):hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.ctx hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 4px 6px;
+}

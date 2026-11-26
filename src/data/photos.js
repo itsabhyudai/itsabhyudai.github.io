@@ -2,7 +2,7 @@
 // (e.g. file: "convocation.jpg"). Entries without a file show a placeholder.
 export const photos = [
   { caption: "convocation 2026", file: null },
-  { caption: "HackIt '25 — organising team", file: null },
+  { caption: "HackIt '25, organising team", file: null },
   { caption: "AIKYAM core team", file: null },
   { caption: "C-DAC Patna internship", file: null },
   { caption: "first day at Technosys", file: null },

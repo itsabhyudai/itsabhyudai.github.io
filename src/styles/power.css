@@ -1,0 +1,120 @@
+/* Boot, sleep, lock and shut-down screens. */
+
+/* ---------- power screens ---------- */
+
+.power {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+}
+
+.power-boot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  background: #000;
+  color: #fff;
+}
+
+.boot-bar {
+  width: 180px;
+  height: 5px;
+  border-radius: 3px;
+  background: #333;
+  overflow: hidden;
+}
+
+.boot-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: #fff;
+  animation: boot 2s ease-in-out forwards;
+}
+
+@keyframes boot {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.power-black {
+  display: grid;
+  place-items: center;
+  background: #000;
+}
+
+.power-on {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #8e8e93;
+}
+
+.power-on svg {
+  padding: 14px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #3a3a3c;
+}
+
+.power-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10vh 0 12vh;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.lock-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lock-clock span {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.lock-clock strong {
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.lock-user {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lock-user img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.lock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(20px);
+  font-size: 12px;
+}

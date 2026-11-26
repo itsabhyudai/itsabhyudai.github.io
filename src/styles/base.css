@@ -1,0 +1,104 @@
+/* Theme tokens (dark default + light overrides) and element resets. */
+
+/* ---------------------------------------------------------------------------
+   macOS-style desktop. Theme tokens live on .desktop[data-theme].
+   --------------------------------------------------------------------------- */
+
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, ui-monospace, monospace;
+  --menubar-h: 28px;
+  --accent: #0a84ff;
+}
+
+.desktop,
+.ios {
+  --win-bg: #1e1e1e;
+  --win-side: #262626;
+  --win-bar: #2b2b2b;
+  --win-border: rgba(255, 255, 255, 0.1);
+  --panel: rgba(255, 255, 255, 0.06);
+  --panel-strong: rgba(255, 255, 255, 0.1);
+  --text: #ececec;
+  --text-body: #d6d6d8;
+  --text-dim: #a1a1a6;
+  --text-faint: #6e6e73;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --note-sel: #6b5414;
+  --link: #f5c542;
+  --bubble-them: #3a3a3c;
+  --chrome: rgba(30, 30, 40, 0.45);
+  --popover: rgba(40, 40, 46, 0.88);
+  --sidebar-vib: rgba(44, 44, 48, 0.78);
+  color-scheme: dark;
+}
+
+.desktop[data-theme="light"],
+.ios[data-theme="light"] {
+  --win-bg: #ffffff;
+  --win-side: #f1f1f4;
+  --win-bar: #ececef;
+  --win-border: rgba(0, 0, 0, 0.14);
+  --panel: rgba(0, 0, 0, 0.04);
+  --panel-strong: rgba(0, 0, 0, 0.08);
+  --text: #1d1d1f;
+  --text-body: #333336;
+  --text-dim: #6e6e73;
+  --text-faint: #8e8e93;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --note-sel: #f7d774;
+  --link: #a86b00;
+  --bubble-them: #e9e9eb;
+  --chrome: rgba(255, 255, 255, 0.55);
+  --popover: rgba(246, 246, 248, 0.92);
+  --sidebar-vib: rgba(236, 236, 240, 0.8);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #000;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+}

@@ -1,0 +1,42 @@
+/* ---------- Terminal ---------- */
+
+.term {
+  height: 100%;
+  overflow-y: auto;
+  padding: 10px 12px;
+  background: #141414;
+  color: #d8d8d8;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: text;
+}
+
+.term-line {
+  display: flex;
+  gap: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-prompt {
+  color: #5af78e;
+  flex: none;
+}
+
+.term-out {
+  margin: 0 0 6px;
+  font-family: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.term-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  caret-color: #fff;
+}

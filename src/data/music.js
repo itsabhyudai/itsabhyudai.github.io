@@ -1,10 +1,11 @@
-// Music app content. PLACEHOLDER playlists — replace the songs with what
+import { BugAntIcon, LightBulbIcon, RocketLaunchIcon, SunIcon } from "@heroicons/react/24/outline";
+// Music app content. PLACEHOLDER playlists: replace the songs with what
 // you actually listen to. Clicking a song opens a Spotify search for it.
 export const playlists = [
   {
     id: "deep-work",
     name: "deep work",
-    emoji: "🧠",
+    Icon: LightBulbIcon,
     color: "linear-gradient(135deg,#5b6cff,#a855f7)",
     songs: [
       { title: "Experience", artist: "Ludovico Einaudi" },
@@ -16,7 +17,7 @@ export const playlists = [
   {
     id: "debugging-2am",
     name: "debugging at 2am",
-    emoji: "🐛",
+    Icon: BugAntIcon,
     color: "linear-gradient(135deg,#0f172a,#334155)",
     songs: [
       { title: "Midnight City", artist: "M83" },
@@ -28,7 +29,7 @@ export const playlists = [
   {
     id: "ship-it",
     name: "ship it",
-    emoji: "🚀",
+    Icon: RocketLaunchIcon,
     color: "linear-gradient(135deg,#f97316,#ef4444)",
     songs: [
       { title: "Lose Yourself", artist: "Eminem" },
@@ -40,7 +41,7 @@ export const playlists = [
   {
     id: "long-drive",
     name: "long drive",
-    emoji: "🌄",
+    Icon: SunIcon,
     color: "linear-gradient(135deg,#f59e0b,#ec4899)",
     songs: [
       { title: "Kun Faya Kun", artist: "A.R. Rahman" },

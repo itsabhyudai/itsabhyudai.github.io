@@ -1,4 +1,4 @@
-// Pre-written answers for the Claude-style chat app. No model is called —
+// Pre-written answers for the Claude-style chat app. No model is called;
 // a typed question is matched to the closest entry by keywords.
 export const suggestions = [
   "why should you hire him?",

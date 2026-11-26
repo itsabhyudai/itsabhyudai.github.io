@@ -1,0 +1,28 @@
+/* ---------- TextEdit ---------- */
+
+.textedit {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--win-bg);
+}
+
+.textedit-bar {
+  padding: 6px 14px;
+  font-size: 12px;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.textedit-body {
+  flex: 1;
+  margin: 0;
+  padding: 18px 22px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-body);
+}

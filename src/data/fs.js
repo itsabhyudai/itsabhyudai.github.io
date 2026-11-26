@@ -1,13 +1,13 @@
 // Virtual file system shared by Finder, Terminal and TextEdit.
 // A node is either a folder `{ type: "dir", children }` or a file
-// `{ type: "file", kind: "txt" | "md" | "pdf" | "link", content | href }`.
+// `{ type: "file", kind: "txt" | "pdf", content | href }`.
 import { certifications, education, experience, profile, projects } from "./site";
 
 const projectFile = (p) => ({
   type: "file",
-  kind: "md",
+  kind: "txt",
   content: [
-    `# ${p.title}`,
+    p.title,
     `${p.subtitle}`,
     "",
     p.description,
@@ -33,7 +33,7 @@ this site is built like a desktop. a few things to try:
 
 if you'd rather just talk: ${profile.email}
 
-— ${profile.firstName}`;
+- ${profile.firstName}`;
 
 export const fs = {
   type: "dir",
@@ -42,7 +42,6 @@ export const fs = {
       type: "dir",
       children: {
         "read-me.txt": { type: "file", kind: "txt", content: README },
-        "resume.pdf": { type: "file", kind: "pdf", href: profile.resume },
       },
     },
     Documents: {
@@ -53,21 +52,21 @@ export const fs = {
           kind: "txt",
           content: `${profile.name}\n${profile.role} @ ${profile.company}\n\n${profile.bio}\n\nEducation: ${education.degree}, ${education.school} (${education.dates})`,
         },
-        "experience.md": {
+        "experience.txt": {
           type: "file",
-          kind: "md",
+          kind: "txt",
           content: experience
-            .map((r) => `## ${r.company} — ${r.title}\n${r.duration}\n\n${r.highlights.map((h) => `- ${h}`).join("\n")}`)
+            .map((r) => `${r.company}, ${r.title}\n${r.duration}\n\n${r.highlights.map((h) => `- ${h}`).join("\n")}`)
             .join("\n\n"),
         },
         "certifications.txt": {
           type: "file",
           kind: "txt",
-          content: certifications.map((c) => `${c.title} — ${c.issuer} (${c.date})`).join("\n"),
+          content: certifications.map((c) => `${c.title}, ${c.issuer} (${c.date})`).join("\n"),
         },
         projects: {
           type: "dir",
-          children: Object.fromEntries(projects.map((p) => [`${slug(p.title)}.md`, projectFile(p)])),
+          children: Object.fromEntries(projects.map((p) => [`${slug(p.title)}.txt`, projectFile(p)])),
         },
       },
     },
@@ -117,4 +116,21 @@ export function resolve(path, cwd = []) {
     if (!node) return { node: null, parts };
   }
   return { node, parts };
+}
+
+// Every file in the tree, used for "Recents".
+export function allFiles(node = fs, path = "~") {
+  return Object.entries(node.children).flatMap(([name, n]) =>
+    n.type === "dir" ? allFiles(n, `${path}/${name}`) : [{ name, node: n, path: `${path}/${name}` }]
+  );
+}
+
+// What a Finder / Files location contains: "recents", "bin", or a folder
+// path such as "Documents/projects". Folder entries carry `loc` for drilling in.
+export function entriesAt(loc) {
+  if (loc === "recents") return allFiles().slice(0, 8);
+  if (loc === "bin") return Object.entries(bin.children).map(([name, node]) => ({ name, node, path: `bin/${name}` }));
+  const { node } = resolve(`~/${loc}`);
+  if (!node || node.type !== "dir") return [];
+  return Object.entries(node.children).map(([name, n]) => ({ name, node: n, path: `~/${loc}/${name}`, loc: `${loc}/${name}` }));
 }
