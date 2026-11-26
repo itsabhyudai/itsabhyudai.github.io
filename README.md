@@ -1,8 +1,7 @@
 # Portfolio — Abhyudai Shrivastava
 
-Personal site for **Abhyudai Shrivastava**, AI/ML Engineer — RAG pipelines,
-local LLM inference, medical imaging models, and the services that carry them
-to production.
+Personal site for **Abhyudai Shrivastava**, AI Engineer — LLM pipelines, RAG
+systems, AI agents, and the services that carry them to production.
 
 🔗 **[itsabhyudai.github.io/portfolio](https://itsabhyudai.github.io/portfolio/)**
 

@@ -8,15 +8,14 @@ import Counter from "../components/fx/Counter";
 import Reveal from "../components/fx/Reveal";
 
 const featured = projects.filter((p) => p.featured).slice(0, 3);
-const [primary, secondary] = featured;
 const beliefs = [
   {
     k: "Generative AI",
-    v: "RAG pipelines, local inference with llama.cpp, multi-model routing through OpenRouter. The model is one component.",
+    v: "RAG pipelines, AI agents, local inference with llama.cpp, a multi-model layer that falls back when a provider fails. The model is one component.",
   },
   {
-    k: "Applied ML",
-    v: "Medical imaging at scale — evaluated honestly, wired into a workflow a clinician can actually use.",
+    k: "LLM reliability",
+    v: "Structured outputs, guardrails, confidence scoring and evaluation — the engineering that makes an LLM dependable inside a real product.",
   },
   {
     k: "Full-stack delivery",
@@ -32,7 +31,7 @@ export default function Home() {
         <div className="hero-x-inner">
           <div className="hero-x-status">
             <span className="pulse" aria-hidden="true" />
-            Currently — prompt-to-website generation @ {profile.company}
+            Currently — {profile.role} @ {profile.company}
           </div>
 
           <h1 className="hero-x-name">
@@ -41,16 +40,9 @@ export default function Home() {
           </h1>
 
           <p className="hero-x-tagline">
-            I&rsquo;m an {profile.role} building{" "}
-            <a className="hero-highlight" href={primary.href} target="_blank" rel="noreferrer">
-              {primary.title}
-            </a>{" "}
-            and{" "}
-            <a className="hero-highlight" href={secondary.href} target="_blank" rel="noreferrer">
-              {secondary.title}
-            </a>
-            . RAG systems, local LLM inference, and medical imaging models that
-            reach real diagnostic workflows.
+            I&rsquo;m an {profile.role} building production{" "}
+            <span className="hero-highlight">Generative AI</span> applications
+            — LLM pipelines, RAG systems and AI agents that work beyond the demo.
           </p>
 
           <div className="hero-x-cta">
@@ -97,9 +89,9 @@ export default function Home() {
 
       <section className="deployed" aria-labelledby="deployed-heading">
         <Reveal className="deployed-head">
-          <span className="kicker">Deployed</span>
+          <span className="kicker">Projects</span>
           <h2 id="deployed-heading">
-            <DecodeText text="Things that run end to end" perChar={34} />
+            <DecodeText text="Selected work" perChar={34} />
           </h2>
           <Link to="/work" className="deployed-all">
             Full index →
@@ -119,7 +111,7 @@ export default function Home() {
                 <div className="model-card-top">
                   <span className="model-status">
                     <span className="pulse" aria-hidden="true" />
-                    live
+                    open source
                   </span>
                   <span className="model-year">{p.year}</span>
                 </div>
@@ -186,7 +178,7 @@ export default function Home() {
             <DecodeText text="Let's build something that ships." perChar={30} />
           </h2>
           <p>
-            Open to AI/ML engineering roles and interesting collaborations —
+            Open to AI engineering roles and interesting collaborations —
             based in {profile.location}, open to relocation.
           </p>
           <div className="hero-x-cta">

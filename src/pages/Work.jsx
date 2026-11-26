@@ -10,9 +10,9 @@ export default function Work() {
           <DecodeText text="Work" perChar={55} />
         </h1>
         <p className="page-lede">
-          A document intelligence platform, an AI website builder, and a
-          recommender with numbers behind it. Every one runs end to end — from
-          ingestion to a deployed interface.
+          A document intelligence platform, a voice-based vocabulary coach, and
+          a recommender with real evaluation numbers behind it. Code and READMEs
+          for each are on GitHub.
         </p>
       </header>
 
@@ -29,7 +29,7 @@ export default function Work() {
               <div className="model-card-top">
                 <span className="model-status">
                   <span className="pulse" aria-hidden="true" />
-                  {p.featured ? "live" : "shipped"}
+                  open source
                 </span>
                 <span className="model-year">{p.year}</span>
               </div>

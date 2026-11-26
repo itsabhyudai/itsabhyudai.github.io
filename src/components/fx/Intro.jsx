@@ -5,7 +5,7 @@ import { profile } from "../../data/site";
 const LOG = [
   "load  weights ................ ok",
   "warm  vector index .......... ok",
-  "route model ................. openrouter",
+  "route model ................. ok",
   "stream response ............. •",
 ];
 

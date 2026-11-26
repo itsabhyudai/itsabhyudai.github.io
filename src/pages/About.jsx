@@ -13,10 +13,10 @@ export default function About() {
       <article className="prose">
         <div className="prose-intro">
           <p>
-            I'm an {profile.role} at {profile.company} and a final-year Computer
-            Science student at {education.school}. I spend most of the week
-            shipping AI systems — currently prompt-to-website generation, and
-            before that medical imaging and local LLM inference at C-DAC Patna.
+            I'm an {profile.role} at {profile.company}, building production
+            Generative AI applications — LLM pipelines, RAG systems and AI
+            agents. I graduated in Computer Science and Engineering from{" "}
+            {education.school} in 2026.
           </p>
         </div>
 
@@ -29,17 +29,17 @@ export default function About() {
           </p>
           <p>
             I came back to C-DAC a year later on the AI team. That stretch was
-            the one that mattered: five medical image classification models, a
-            ResNet50 trained across 28,000+ images and 24 disease classes to 94%
-            validation accuracy, and an end-to-end diagnostic system with patient
-            intake, secure image validation, and real-time prediction. I also
-            wired a local <code>llama.cpp</code> pipeline into a question
-            generation platform.
+            the one that pointed me at LLMs: a question generation platform
+            running a fully local <code>llama.cpp</code> pipeline, so no data
+            left the server. I also built an end-to-end diagnostic application
+            and a classification model trained on 28,000+ medical images across
+            24 classes to 94% validation accuracy.
           </p>
           <p>
-            Now I'm at {profile.company}, building a platform that turns a prompt
-            into a complete, deployable website — multi-model inference through
-            OpenRouter underneath, a GitHub push on the way out.
+            Now I'm at {profile.company}, designing, building and deploying
+            Generative AI applications — LLM features with production
+            guardrails, a multi-model layer across OpenAI, Claude and Gemini, and
+            an LLM-as-a-judge grading engine with prompt injection protection.
           </p>
         </section>
 
@@ -53,12 +53,12 @@ export default function About() {
           </p>
           <ul>
             <li>
-              <strong>Generative AI</strong> — RAG pipelines, local inference
-              with llama.cpp, multi-model routing through OpenRouter.
+              <strong>Generative AI</strong> — RAG pipelines, AI agents, local
+              inference with llama.cpp, multi-model support with fallbacks.
             </li>
             <li>
-              <strong>Applied ML</strong> — medical imaging at scale, evaluated
-              honestly and wired into a real workflow.
+              <strong>LLM reliability</strong> — structured outputs, guardrails,
+              confidence scoring and evaluation.
             </li>
             <li>
               <strong>Full-stack delivery</strong> — FastAPI and Node services

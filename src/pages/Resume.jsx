@@ -15,9 +15,8 @@ export default function Resume() {
           <DecodeText text="Resume" perChar={55} />
         </h1>
         <p className="page-lede">
-          {profile.role} building RAG pipelines, local LLM inference, and medical
-          imaging models — plus the FastAPI and React surfaces that carry them to
-          production.
+          {profile.role} building LLM pipelines, RAG systems and AI agents — plus
+          the FastAPI and React surfaces that carry them to production.
         </p>
         <div className="hero-cta" style={{ marginTop: "1.5rem" }}>
           <a className="button" href={profile.resume} target="_blank" rel="noreferrer">
@@ -93,8 +92,6 @@ export default function Resume() {
             <div className="school">{education.school}</div>
             <p className="daterange" style={{ paddingTop: 0 }}>
               <time>{education.dates}</time>
-              <span className="daterange-sep">·</span>
-              <span>CGPA {education.gpa}</span>
             </p>
           </article>
         </section>
