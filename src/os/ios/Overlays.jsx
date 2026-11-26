@@ -257,11 +257,18 @@ export function AppSwitcher({ recents, components, onOpen, onClose, onKill }) {
                   </span>
                   {labelFor(id)}
                 </div>
-                <button className="ios-card" onClick={() => onOpen(id)} aria-label={`Open ${labelFor(id)}`}>
-                  <span className="ios-card-inner" aria-hidden="true" inert>
+                <div
+                  className="ios-card"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => onOpen(id)}
+                  onKeyDown={(e) => e.key === "Enter" && onOpen(id)}
+                  aria-label={`Open ${labelFor(id)}`}
+                >
+                  <div className="ios-card-inner" aria-hidden="true" inert>
                     <Comp />
-                  </span>
-                </button>
+                  </div>
+                </div>
               </motion.div>
             );
           })}
