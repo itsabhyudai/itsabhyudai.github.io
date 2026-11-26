@@ -9,8 +9,8 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/itsabhyudai",
   github: "https://github.com/itsabhyudai",
   avatar: "https://avatars.githubusercontent.com/u/118673359?v=4",
-  // BASE_URL carries the /portfolio/ GitHub Pages prefix — a root-absolute
-  // path here would 404 once the app is built and deployed.
+  // BASE_URL follows the base path set in vite.config.js — a hard-coded
+  // path here would break if the site ever moved to a sub-path.
   resume: `${import.meta.env.BASE_URL}abhyudai-shrivastava-resume.pdf`,
   tagline: "I build LLM systems that ship.",
   bio: "AI Engineer at Technosys building production Generative AI applications — LLM pipelines, RAG systems and AI agents, with FastAPI services on one end and React interfaces on the other.",
