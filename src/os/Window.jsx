@@ -1,9 +1,11 @@
-import { useMemo } from "react";
+import { useState } from "react";
 import { motion, useDragControls } from "framer-motion";
 import { useWM } from "./WindowManager";
 
 const MENU_H = 28;
-const DOCK_SPACE = 96;
+const DOCK_SPACE = 92;
+const MIN_W = 360;
+const MIN_H = 240;
 
 // Initial frame for a window: preferred size, shrunk to fit, placed at the
 // app's offset (a fraction of the free desktop area).
@@ -21,9 +23,26 @@ export default function Window({ app, constraintsRef }) {
   const { wins, focusedId, focus, close, minimize, toggleMax } = useWM();
   const state = wins[app.id];
   const controls = useDragControls();
-  const frame = useMemo(() => initialFrame(app), [app]);
+  const [frame, setFrame] = useState(() => initialFrame(app));
   const isFocused = focusedId === app.id;
   const { Component } = app;
+
+  // Bottom-right resize handle.
+  const startResize = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const sx = e.clientX;
+    const sy = e.clientY;
+    const { w, h } = frame;
+    const move = (ev) =>
+      setFrame((f) => ({ ...f, w: Math.max(MIN_W, w + ev.clientX - sx), h: Math.max(MIN_H, h + ev.clientY - sy) }));
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
 
   const style = {
     ...(state.maximized
@@ -36,7 +55,8 @@ export default function Window({ app, constraintsRef }) {
   return (
     <motion.section
       role="dialog"
-      aria-label={app.name}      className={`window${isFocused ? " is-focused" : ""}${state.maximized ? " is-max" : ""}`}
+      aria-label={app.name}
+      className={`window win-${app.id}${isFocused ? " is-focused" : ""}${state.maximized ? " is-max" : ""}`}
       style={style}
       drag={!state.maximized}
       dragControls={controls}
@@ -65,6 +85,7 @@ export default function Window({ app, constraintsRef }) {
       <div className="window-body">
         <Component />
       </div>
+      {!state.maximized && <span className="resize-handle" onPointerDown={startResize} aria-hidden="true" />}
     </motion.section>
   );
 }

@@ -1,18 +1,33 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
+import { FileText } from "lucide-react";
 import MenuBar from "./MenuBar";
 import Dock from "./Dock";
 import Window from "./Window";
 import { APPS, appFromPath, getApp } from "./apps";
 import { useWM } from "./WindowManager";
+import { getWallpaper } from "./wallpapers";
+import { fs } from "../data/fs";
+
+// URL for the focused app, including in-app state (note, folder, file).
+function routeFor(id, { noteSlug, finderLoc, textFile }) {
+  if (id === "notes") return `/notes/${noteSlug}`;
+  if (id === "finder") return `/finder/${finderLoc}`;
+  if (id === "textedit") return `/textedit/${encodeURIComponent(textFile)}`;
+  return getApp(id).prefix;
+}
+
+const desktopFiles = Object.entries(fs.children.Desktop.children);
 
 export default function Desktop() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { wins, focusedId, open, noteSlug, setNoteSlug } = useWM();
+  const wm = useWM();
+  const { wins, focusedId, open, noteSlug, setNoteSlug, finderLoc, setFinderLoc, textFile, setTextFile, theme, wallpaper } = wm;
   const areaRef = useRef(null);
   const hadFocus = useRef(false);
+  const [selected, setSelected] = useState(null);
 
   // First visit lands on the "about me" note.
   useEffect(() => {
@@ -20,14 +35,14 @@ export default function Desktop() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // URL → window: opening /terminal (or a deep link) opens and focuses it.
+  // URL → window: a deep link (or in-app navigation) opens and focuses the app.
   useEffect(() => {
     const id = appFromPath(pathname);
     if (!id) return;
-    if (id === "notes") {
-      const slug = pathname.split("/")[2];
-      if (slug) setNoteSlug(slug);
-    }
+    const rest = decodeURIComponent(pathname.slice(getApp(id).prefix.length + 1));
+    if (id === "notes" && rest) setNoteSlug(rest);
+    if (id === "finder" && rest) setFinderLoc(rest);
+    if (id === "textedit" && rest) setTextFile(rest);
     const w = wins[id];
     if (!(w?.open && !w.minimized && focusedId === id)) open(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -40,15 +55,43 @@ export default function Desktop() {
       if (hadFocus.current && pathname !== "/") navigate("/");
       return;
     }
-    const target = focusedId === "notes" ? `/notes/${noteSlug}` : getApp(focusedId).route;
+    const target = routeFor(focusedId, { noteSlug, finderLoc, textFile });
     if (pathname !== target) navigate(target);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focusedId, noteSlug]);
+  }, [focusedId, noteSlug, finderLoc, textFile]);
+
+  const openFile = (name, node) => {
+    if (node.kind === "pdf") navigate("/preview");
+    else navigate(`/textedit/${encodeURIComponent(`~/Desktop/${name}`)}`);
+  };
 
   return (
-    <div className="desktop">
+    <div
+      className="desktop"
+      data-theme={theme}
+      style={{ background: getWallpaper(wallpaper).css }}
+      onPointerDown={(e) => e.target === e.currentTarget && setSelected(null)}
+    >
       <MenuBar />
-      <main className="desktop-area" ref={areaRef}>
+      <main className="desktop-area" ref={areaRef} onPointerDown={(e) => e.target === e.currentTarget && setSelected(null)}>
+        <div className="desk-icons">
+          {desktopFiles.map(([name, node]) => (
+            <button
+              key={name}
+              className={`desk-icon${selected === name ? " is-selected" : ""}`}
+              onClick={() => setSelected(name)}
+              onDoubleClick={() => openFile(name, node)}
+              onKeyDown={(e) => e.key === "Enter" && openFile(name, node)}
+              aria-label={`${name} (double-click to open)`}
+            >
+              <span className={`file-glyph file-${node.kind}`}>
+                <FileText aria-hidden="true" />
+                <span className="file-ext">{node.kind.toUpperCase()}</span>
+              </span>
+              <span className="desk-icon-name">{name}</span>
+            </button>
+          ))}
+        </div>
         <AnimatePresence>
           {APPS.filter((a) => wins[a.id]?.open).map((a) => (
             <Window key={a.id} app={a} constraintsRef={areaRef} />

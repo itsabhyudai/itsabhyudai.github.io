@@ -1,14 +1,56 @@
-import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 const WMContext = createContext(null);
 
-// Tracks which windows are open, minimised or maximised, and their stacking
-// order. `focusedId` is the top-most visible window.
+function stored(key, fallback) {
+  try {
+    return localStorage.getItem(key) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function store(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage unavailable — preference just won't persist */
+  }
+}
+
+// Window state (open / minimised / maximised / stacking) plus a few pieces of
+// "system" state that apps share: appearance, wallpaper, and what Notes,
+// Finder and TextEdit are currently showing.
 export function WindowManagerProvider({ children }) {
   const [wins, setWins] = useState({});
   const [focusedId, setFocusedId] = useState(null);
   const [noteSlug, setNoteSlug] = useState("about-me");
+  const [finderLoc, setFinderLoc] = useState("recents");
+  const [textFile, setTextFile] = useState("~/Desktop/read-me.txt");
+  const [appearance, setAppearanceState] = useState(() => stored("appearance", "dark"));
+  const [wallpaper, setWallpaperState] = useState(() => stored("wallpaper", "dusk"));
+  const [systemDark, setSystemDark] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
   const zRef = useRef(10);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    const on = (e) => setSystemDark(e.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  const setAppearance = useCallback((v) => {
+    setAppearanceState(v);
+    store("appearance", v);
+  }, []);
+  const setWallpaper = useCallback((v) => {
+    setWallpaperState(v);
+    store("wallpaper", v);
+  }, []);
+
+  const theme = appearance === "auto" ? (systemDark ? "dark" : "light") : appearance;
 
   const topMostExcept = (state, exceptId) =>
     Object.entries(state)
@@ -18,7 +60,7 @@ export function WindowManagerProvider({ children }) {
   const open = useCallback((id) => {
     zRef.current += 1;
     const z = zRef.current;
-    setWins((s) => ({ ...s, [id]: { maximized: false, ...s[id], open: true, minimized: false, z } }));
+    setWins((s) => ({ ...s, [id]: { maximized: false, ...s[id], open: true, minimized: false, z, seen: true } }));
     setFocusedId(id);
   }, []);
 
@@ -52,8 +94,27 @@ export function WindowManagerProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ wins, focusedId, open, focus, close, minimize, toggleMax, noteSlug, setNoteSlug }),
-    [wins, focusedId, open, focus, close, minimize, toggleMax, noteSlug]
+    () => ({
+      wins,
+      focusedId,
+      open,
+      focus,
+      close,
+      minimize,
+      toggleMax,
+      noteSlug,
+      setNoteSlug,
+      finderLoc,
+      setFinderLoc,
+      textFile,
+      setTextFile,
+      appearance,
+      setAppearance,
+      theme,
+      wallpaper,
+      setWallpaper,
+    }),
+    [wins, focusedId, open, focus, close, minimize, toggleMax, noteSlug, finderLoc, textFile, appearance, setAppearance, theme, wallpaper, setWallpaper]
   );
 
   return <WMContext.Provider value={value}>{children}</WMContext.Provider>;
