@@ -1,21 +1,25 @@
-import { Route, Routes } from "react-router-dom";
-import Layout from "./components/Layout";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Resume from "./pages/Resume";
-import Work from "./pages/Work";
-import Contact from "./pages/Contact";
+import { useSyncExternalStore } from "react";
+import { WindowManagerProvider } from "./os/WindowManager";
+import Desktop from "./os/Desktop";
+import MobileNotes from "./os/MobileNotes";
 
+const QUERY = "(max-width: 767px)";
+const subscribe = (cb) => {
+  const mq = window.matchMedia(QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const isMobile = () => window.matchMedia(QUERY).matches;
+
+// Routing is URL-driven inside Desktop / MobileNotes (HashRouter in main.jsx),
+// e.g. #/notes/projects, #/terminal, #/finder, #/preview, #/mail.
 export default function App() {
+  const mobile = useSyncExternalStore(subscribe, isMobile, () => false);
+
+  if (mobile) return <MobileNotes />;
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="resume" element={<Resume />} />
-        <Route path="work" element={<Work />} />
-        <Route path="contact" element={<Contact />} />
-      </Route>
-    </Routes>
+    <WindowManagerProvider>
+      <Desktop />
+    </WindowManagerProvider>
   );
 }

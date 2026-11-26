@@ -261,6 +261,14 @@ export const skillGroups = {
   ],
 };
 
+export const certifications = [
+  { title: "SAP Certified — Back-End Developer — ABAP Cloud", issuer: "SAP", date: "Mar 2026" },
+  { title: "GitHub Foundations", issuer: "GitHub", date: "Apr 2025" },
+  { title: "Full Stack Web Development using MERN Stack", issuer: "C-DAC Patna", date: "Aug 2024" },
+  { title: "The Joy of Computing using Python", issuer: "NPTEL · IIT Madras", date: "Nov 2023" },
+  { title: "Hacktoberfest 2023 Contributor", issuer: "Hacktoberfest", date: "Oct 2023" },
+];
+
 export const achievements = [
   {
     title: "Core Member, AIKYAM",
