@@ -3,6 +3,7 @@ import { AnimatePresence } from "framer-motion";
 import { useLocation, useNavigate } from "react-router-dom";
 import { FileText } from "lucide-react";
 import MenuBar from "./MenuBar";
+import { DesktopMenu, Dialogs, PowerScreen, Spotlight } from "./System";
 import Dock from "./Dock";
 import Window from "./Window";
 import { APPS, appFromPath, getApp } from "./apps";
@@ -28,6 +29,7 @@ export default function Desktop() {
   const areaRef = useRef(null);
   const hadFocus = useRef(false);
   const [selected, setSelected] = useState(null);
+  const [ctx, setCtx] = useState(null);
 
   // First visit lands on the "about me" note.
   useEffect(() => {
@@ -70,10 +72,19 @@ export default function Desktop() {
       className="desktop"
       data-theme={theme}
       style={{ background: getWallpaper(wallpaper).css }}
-      onPointerDown={(e) => e.target === e.currentTarget && setSelected(null)}
+      onPointerDown={() => setCtx(null)}
     >
       <MenuBar />
-      <main className="desktop-area" ref={areaRef} onPointerDown={(e) => e.target === e.currentTarget && setSelected(null)}>
+      <main
+        className="desktop-area"
+        ref={areaRef}
+        onPointerDown={(e) => e.target === e.currentTarget && setSelected(null)}
+        onContextMenu={(e) => {
+          if (e.target !== e.currentTarget) return;
+          e.preventDefault();
+          setCtx({ x: Math.min(e.clientX, window.innerWidth - 230), y: e.clientY });
+        }}
+      >
         <div className="desk-icons">
           {desktopFiles.map(([name, node]) => (
             <button
@@ -99,6 +110,10 @@ export default function Desktop() {
         </AnimatePresence>
       </main>
       <Dock />
+      <DesktopMenu at={ctx} onClose={() => setCtx(null)} />
+      <Dialogs />
+      <Spotlight />
+      <PowerScreen />
     </div>
   );
 }

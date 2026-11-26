@@ -6,7 +6,6 @@ import {
   Clock,
   Download,
   FileText,
-  Folder,
   FolderClosed,
   Image,
   LayoutGrid,
@@ -15,6 +14,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useWM } from "../WindowManager";
+import { FolderIcon } from "../icons";
 import { APPS, AppTile } from "../apps";
 import { bin, fs, resolve } from "../../data/fs";
 
@@ -49,7 +49,7 @@ function entriesFor(loc) {
 
 function Glyph({ entry, big }) {
   if (entry.app) return <AppTile app={entry.app} size={big ? 54 : 18} />;
-  if (entry.node.type === "dir") return <Folder className={big ? "finder-folder" : "finder-folder-sm"} aria-hidden="true" />;
+  if (entry.node.type === "dir") return <FolderIcon className={big ? "finder-folder" : "finder-folder-sm"} />;
   return (
     <span className={`file-glyph file-${entry.node.kind}${big ? "" : " is-small"}`}>
       <FileText aria-hidden="true" />

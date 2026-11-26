@@ -1,5 +1,13 @@
-// Original, CSS-only wallpapers (no image files). Picked in Settings → Appearance.
+// Wallpapers picked in Settings → Appearance. Photos are public domain
+// (see public/wallpapers/CREDITS.md); the rest are CSS-only gradients.
+const photo = (file) => `url(${import.meta.env.BASE_URL}wallpapers/${file}) center / cover no-repeat, #1b1b2f`;
+
 export const wallpapers = [
+  { id: "alpenglow", name: "Alpenglow", css: photo("alpenglow.jpg") },
+  { id: "sierra-dusk", name: "Mountain Dusk", css: photo("sierra-dusk.jpg") },
+  { id: "desert-gold", name: "Desert Gold", css: photo("desert-gold.jpg") },
+  { id: "alpine-lake", name: "Alpine Lake", css: photo("alpine-lake.jpg") },
+  { id: "snowfield", name: "Snowfield", css: photo("snowfield.jpg") },
   {
     id: "dusk",
     name: "Dusk",

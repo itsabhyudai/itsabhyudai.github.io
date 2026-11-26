@@ -28,11 +28,21 @@ export function WindowManagerProvider({ children }) {
   const [finderLoc, setFinderLoc] = useState("recents");
   const [textFile, setTextFile] = useState("~/Desktop/read-me.txt");
   const [appearance, setAppearanceState] = useState(() => stored("appearance", "dark"));
-  const [wallpaper, setWallpaperState] = useState(() => stored("wallpaper", "dusk"));
+  const [wallpaper, setWallpaperState] = useState(() => stored("wallpaper", "alpenglow"));
   const [systemDark, setSystemDark] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches
   );
   const zRef = useRef(10);
+  // "boot" | "on" | "sleep" | "lock" | "off"
+  const [power, setPower] = useState(() => {
+    try {
+      return sessionStorage.getItem("booted") ? "on" : "boot";
+    } catch {
+      return "on";
+    }
+  });
+  const [dialog, setDialog] = useState(null); // "about" | "forcequit" | null
+  const [spotlight, setSpotlight] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -113,8 +123,14 @@ export function WindowManagerProvider({ children }) {
       theme,
       wallpaper,
       setWallpaper,
+      power,
+      setPower,
+      dialog,
+      setDialog,
+      spotlight,
+      setSpotlight,
     }),
-    [wins, focusedId, open, focus, close, minimize, toggleMax, noteSlug, finderLoc, textFile, appearance, setAppearance, theme, wallpaper, setWallpaper]
+    [wins, focusedId, open, focus, close, minimize, toggleMax, noteSlug, finderLoc, textFile, appearance, setAppearance, theme, wallpaper, setWallpaper, power, dialog, spotlight]
   );
 
   return <WMContext.Provider value={value}>{children}</WMContext.Provider>;

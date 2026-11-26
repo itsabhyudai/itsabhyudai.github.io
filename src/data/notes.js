@@ -16,6 +16,7 @@ export const notes = [
     emoji: "👋",
     title: "about me",
     group: "Pinned",
+    daysAgo: 0,
     preview: `${profile.role} at ${profile.company}, building production Generative AI applications.`,
     blocks: [
       {
@@ -52,7 +53,8 @@ export const notes = [
     slug: "experience",
     emoji: "💼",
     title: "experience",
-    group: "Work",
+    group: "Today",
+    daysAgo: 0,
     preview: `${experience[0].title} at ${experience[0].company} · ${experience.length} roles`,
     blocks: experience.map((role) => ({
       type: "entry",
@@ -66,7 +68,8 @@ export const notes = [
     slug: "projects",
     emoji: "🛠️",
     title: "projects",
-    group: "Work",
+    group: "Today",
+    daysAgo: 0,
     preview: projects
       .slice(0, 3)
       .map((p) => p.title)
@@ -85,7 +88,8 @@ export const notes = [
     slug: "skills",
     emoji: "🧠",
     title: "skills",
-    group: "Skills & credentials",
+    group: "Previous 7 Days",
+    daysAgo: 3,
     preview: Object.keys(skillGroups).join(" · "),
     blocks: Object.entries(skillGroups).flatMap(([group, items]) => [
       { type: "h", text: group.toLowerCase() },
@@ -96,7 +100,8 @@ export const notes = [
     slug: "certifications",
     emoji: "🏅",
     title: "certifications",
-    group: "Skills & credentials",
+    group: "Previous 7 Days",
+    daysAgo: 5,
     preview: certifications.map((c) => c.issuer).join(", "),
     blocks: [
       {
@@ -109,7 +114,8 @@ export const notes = [
     slug: "education",
     emoji: "🎓",
     title: "education & community",
-    group: "Skills & credentials",
+    group: "Previous 30 Days",
+    daysAgo: 14,
     preview: `${education.degree}, ${education.school}`,
     blocks: [
       {
@@ -128,7 +134,8 @@ export const notes = [
     slug: "contact",
     emoji: "💬",
     title: "contact",
-    group: "Say hi",
+    group: "Older",
+    daysAgo: 45,
     preview: "Open to AI engineering roles and interesting collaborations.",
     blocks: [
       {
@@ -149,6 +156,14 @@ export const notes = [
 ];
 
 export const noteGroups = [...new Set(notes.map((n) => n.group))];
+
+// Each note gets a date relative to today, so "Today" always means today.
+export function noteDate(note) {
+  const d = new Date();
+  d.setDate(d.getDate() - note.daysAgo);
+  d.setHours(10 + (note.daysAgo % 8), 12 + note.daysAgo, 0, 0);
+  return d;
+}
 
 export const findNote = (slug) => notes.find((n) => n.slug === slug) || notes[0];
 

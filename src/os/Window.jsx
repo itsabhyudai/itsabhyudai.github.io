@@ -56,7 +56,7 @@ export default function Window({ app, constraintsRef }) {
     <motion.section
       role="dialog"
       aria-label={app.name}
-      className={`window win-${app.id}${isFocused ? " is-focused" : ""}${state.maximized ? " is-max" : ""}`}
+      className={`window win-${app.id}${app.unified ? " is-unified" : ""}${isFocused ? " is-focused" : ""}${state.maximized ? " is-max" : ""}`}
       style={style}
       drag={!state.maximized}
       dragControls={controls}
