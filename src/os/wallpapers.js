@@ -1,13 +1,40 @@
-// Wallpapers picked in Settings → Appearance. Photos are public domain
-// (see public/wallpapers/CREDITS.md); the rest are CSS-only gradients.
-const photo = (file) => `url(${import.meta.env.BASE_URL}wallpapers/${file}) center / cover no-repeat, #1b1b2f`;
+// Wallpapers shown in Settings → Appearance.
+//
+// Photo wallpapers are picked up automatically from the /wallpapers folder in
+// the project root: add or delete a .jpg/.jpeg/.png/.webp/.avif file there and
+// push — the next build includes exactly those files.
+//   • Files are listed in filename order; the FIRST one is the default.
+//   • An optional number prefix sets the order and is hidden from the name:
+//     "01-alpenglow.jpg" → "Alpenglow", "02-sierra-dusk.jpg" → "Sierra Dusk".
+// The CSS gradients below the photos are always available as extras.
+const files = import.meta.glob("/wallpapers/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+const stripOrder = (s) => s.replace(/^\d+[-_ ]*/, "");
+
+const toName = (base) =>
+  stripOrder(base)
+    .split(/[-_ ]+/)
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
+
+const photos = Object.keys(files)
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .map((path) => {
+    const base = path.split("/").pop().replace(/\.[^.]+$/, "");
+    return {
+      id: stripOrder(base).toLowerCase(),
+      name: toName(base),
+      css: `url("${files[path]}") center / cover no-repeat, #1b1b2f`,
+    };
+  });
 
 export const wallpapers = [
-  { id: "alpenglow", name: "Alpenglow", css: photo("alpenglow.jpg") },
-  { id: "sierra-dusk", name: "Mountain Dusk", css: photo("sierra-dusk.jpg") },
-  { id: "desert-gold", name: "Desert Gold", css: photo("desert-gold.jpg") },
-  { id: "alpine-lake", name: "Alpine Lake", css: photo("alpine-lake.jpg") },
-  { id: "snowfield", name: "Snowfield", css: photo("snowfield.jpg") },
+  ...photos,
   {
     id: "dusk",
     name: "Dusk",
@@ -40,4 +67,5 @@ export const wallpapers = [
   },
 ];
 
+// Falls back to the default (first) wallpaper if a saved choice was removed.
 export const getWallpaper = (id) => wallpapers.find((w) => w.id === id) || wallpapers[0];

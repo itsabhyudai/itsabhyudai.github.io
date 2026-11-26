@@ -1,3 +1,4 @@
+import { wallpapers } from "./wallpapers";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 const WMContext = createContext(null);
@@ -28,7 +29,7 @@ export function WindowManagerProvider({ children }) {
   const [finderLoc, setFinderLoc] = useState("recents");
   const [textFile, setTextFile] = useState("~/Desktop/read-me.txt");
   const [appearance, setAppearanceState] = useState(() => stored("appearance", "dark"));
-  const [wallpaper, setWallpaperState] = useState(() => stored("wallpaper", "alpenglow"));
+  const [wallpaper, setWallpaperState] = useState(() => stored("wallpaper", wallpapers[0].id));
   const [systemDark, setSystemDark] = useState(
     () => typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches
   );
