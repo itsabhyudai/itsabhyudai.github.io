@@ -1,0 +1,745 @@
+/* ---------------------------------------------------------------------------
+   iPhone theme for phones (< 768px). Theme tokens come from index.css (.ios).
+   --------------------------------------------------------------------------- */
+
+.ios {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-family: var(--font-ui);
+  -webkit-tap-highlight-color: transparent;
+  --ios-bg: #000;
+  --ios-card: #1c1c1e;
+  --ios-sep: rgba(84, 84, 88, 0.45);
+  --ios-notes: #f5c542;
+}
+
+.ios[data-theme="light"] {
+  --ios-bg: #f2f2f7;
+  --ios-card: #ffffff;
+  --ios-sep: rgba(60, 60, 67, 0.18);
+  --ios-notes: #d19d00;
+}
+
+/* ---------- status bar ---------- */
+
+.ios-status {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 28px 0 34px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.ios-status.is-light {
+  color: #fff;
+}
+
+.ios-time {
+  min-width: 54px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ios-island {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 112px;
+  height: 32px;
+  border-radius: 20px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.ios-indicators {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ios-batt {
+  position: relative;
+  width: 25px;
+  height: 12px;
+  padding: 1.5px;
+  border-radius: 4px;
+  border: 1px solid currentColor;
+  opacity: 0.95;
+}
+
+.ios-batt::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: 3.5px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+}
+
+.ios-batt span {
+  display: block;
+  width: 85%;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* ---------- home screen ---------- */
+
+.ios-home {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ios-page {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 22px 0;
+}
+
+.ios-widget {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 22px;
+  background: rgba(30, 30, 34, 0.45);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  color: #fff;
+}
+
+.ios-widget img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.ios-widget div {
+  display: flex;
+  flex-direction: column;
+}
+
+.ios-widget strong {
+  font-size: 18px;
+}
+
+.ios-widget span {
+  opacity: 0.9;
+}
+
+.ios-widget small {
+  opacity: 0.7;
+}
+
+.ios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 22px;
+  justify-items: center;
+}
+
+.ios-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+}
+
+.ios-icon:active .ios-icon-art {
+  filter: brightness(0.7);
+}
+
+.ios-icon-art {
+  position: relative;
+  display: block;
+}
+
+.ios-icon-art .mac-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.ios-icon-label {
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.ios-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: #ff3b30;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+}
+
+.ios-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 26px 0 12px;
+}
+
+.ios-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.ios-dots span.is-on {
+  background: #fff;
+}
+
+.ios-dock {
+  flex: none;
+  display: flex;
+  justify-content: space-around;
+  margin: 0 12px 22px;
+  padding: 14px 10px;
+  border-radius: 32px;
+  background: rgba(60, 60, 70, 0.35);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+}
+
+/* ---------- lock screen ---------- */
+
+.ios-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ios-lock .ios-status {
+  align-self: stretch;
+}
+
+.ios-lock-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.ios-lock-clock span {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.ios-lock-clock strong {
+  font-size: 92px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.ios-lock-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 32px);
+  margin-top: 26px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: rgba(40, 40, 46, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  text-shadow: none;
+}
+
+.ios-lock-note img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.ios-lock-note div {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.ios-lock-note span {
+  opacity: 0.85;
+}
+
+.ios-lock-hint {
+  margin-top: auto;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  opacity: 0.85;
+  animation: hint 2s ease-in-out infinite;
+}
+
+@keyframes hint {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- full-screen apps ---------- */
+
+.ios-app {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ios-bg);
+  transform-origin: 50% 60%;
+}
+
+.ios-app-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding-bottom: 26px;
+}
+
+.ios-app-body > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.ios-home-zone {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  z-index: 10;
+}
+
+.ios-home-bar {
+  display: block;
+  width: 134px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--text);
+  opacity: 0.85;
+}
+
+.ios-home-bar--light {
+  position: absolute;
+  bottom: 8px;
+  background: #fff;
+}
+
+/* shared iOS building blocks */
+
+.ios-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--ios-bg);
+}
+
+.ios-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 16px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ios-largetitle {
+  padding: 4px 16px 10px;
+}
+
+.ios-largetitle h1 {
+  margin: 0 0 8px;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.ios-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--panel-strong);
+  color: var(--text-dim);
+}
+
+.ios-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 16px;
+}
+
+.ios-nav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 8px;
+}
+
+.ios-back {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 17px;
+  text-decoration: none;
+}
+
+.ios-back--notes {
+  color: var(--ios-notes);
+}
+
+.ios-section-title {
+  padding: 18px 4px 6px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ios-card {
+  border-radius: 12px;
+  background: var(--ios-card);
+  overflow: hidden;
+}
+
+.ios-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  text-decoration: none;
+  border-bottom: 0.5px solid var(--ios-sep);
+}
+
+.ios-row:last-child {
+  border-bottom: 0;
+}
+
+.ios-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.ios-row-text strong {
+  font-size: 16px;
+}
+
+.ios-row-text > span {
+  color: var(--text-dim);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ios-row-text b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.ios-chev {
+  flex: none;
+  color: var(--text-faint);
+}
+
+.ios-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 44px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.ios-toolbar svg {
+  position: absolute;
+  right: 18px;
+}
+
+.ios-accent-notes {
+  color: var(--ios-notes);
+}
+
+.ios-note .note-body {
+  font-size: 16px;
+}
+
+.ios-note .note-title {
+  font-size: 28px;
+}
+
+/* Messages */
+
+.ios-msg-list {
+  padding: 0;
+}
+
+.ios-msg-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--ios-sep);
+}
+
+.ios-msg-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ios-msg-top small {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.ios-msg-row .ios-row-text > span:last-child {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ios-nav--msg {
+  justify-content: space-between;
+  height: 64px;
+  border-bottom: 0.5px solid var(--ios-sep);
+}
+
+.ios-msg-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.ios-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+}
+
+.ios-thread .bubble {
+  max-width: 78%;
+  font-size: 16px;
+}
+
+.ios-compose {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.ios-compose input {
+  flex: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--win-border);
+  background: transparent;
+  outline: 0;
+  font-size: 16px;
+}
+
+.ios-compose button {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 50%;
+  background: #0a84ff;
+  color: #fff;
+}
+
+/* ---------- desktop apps, adapted to the phone ---------- */
+
+.ios-app :is(.claude-side, .photos-side, .music-side) {
+  display: none;
+}
+
+.ios-app :is(.finder, .settings) {
+  flex-direction: column;
+}
+
+.ios-app :is(.finder-side, .settings-side) {
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 10px;
+  overflow-x: auto;
+  border-right: 0;
+  border-bottom: 0.5px solid var(--ios-sep);
+  background: transparent;
+}
+
+.ios-app .finder-side > div {
+  display: contents;
+}
+
+.ios-app :is(.finder-group, .settings-user) {
+  display: none;
+}
+
+.ios-app :is(.finder-link, .settings-link) {
+  width: auto;
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel-strong);
+  white-space: nowrap;
+}
+
+.ios-app .settings-link.is-active,
+.ios-app .finder-link.is-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.ios-app .finder-link.is-active svg {
+  color: #fff;
+}
+
+.ios-app .finder-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.ios-app .finder-row {
+  grid-template-columns: 22px 1fr;
+}
+
+.ios-app .finder-row-kind {
+  display: none;
+}
+
+.ios-app .settings-main,
+.ios-app .photos-main,
+.ios-app .music-main {
+  padding: 14px 16px;
+}
+
+.ios-app .appearance-row {
+  gap: 8px;
+}
+
+.ios-app .wallpaper-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ios-app .photos-grid {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+}
+
+.ios-app .music-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.ios-app .music-song {
+  grid-template-columns: 24px 1fr 20px;
+}
+
+.ios-app .music-artist {
+  display: none;
+}
+
+.ios-app .music-hero {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.ios-app .claude-thread,
+.ios-app .claude-compose {
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+.ios-app .claude-hello h2 {
+  font-size: 26px;
+}
+
+.ios-app .claude-box input,
+.ios-app .mail-row input,
+.ios-app .mail-body,
+.ios-app .term-input {
+  font-size: 16px; /* stops iOS zooming into inputs */
+}
+
+.ios-app .li-scroll {
+  padding: 8px;
+}
+
+.ios-app .li-avatar {
+  width: 92px;
+  height: 92px;
+  margin-top: -50px;
+}
+
+.ios-app .li-top,
+.ios-app .preview-bar,
+.ios-app .textedit-bar {
+  background: transparent;
+}
+
+.ios-app .term {
+  font-size: 12px;
+}
+
+.ios-app .notes-main,
+.ios-app .finder-main,
+.ios-app .settings-main,
+.ios-app .msg-main,
+.ios-app .photos-main,
+.ios-app .music-main {
+  background: var(--ios-bg);
+}

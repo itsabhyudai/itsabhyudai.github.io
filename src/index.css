@@ -13,7 +13,7 @@
 }
 
 .desktop,
-.m-notes {
+.ios {
   --win-bg: #1e1e1e;
   --win-side: #262626;
   --win-bar: #2b2b2b;
@@ -34,7 +34,8 @@
   color-scheme: dark;
 }
 
-.desktop[data-theme="light"] {
+.desktop[data-theme="light"],
+.ios[data-theme="light"] {
   --win-bg: #ffffff;
   --win-side: #f1f1f4;
   --win-bar: #ececef;
@@ -1158,7 +1159,8 @@ textarea {
   color: #eeeae2;
 }
 
-.desktop[data-theme="light"] .claude {
+.desktop[data-theme="light"] .claude,
+.ios[data-theme="light"] .claude {
   --claude-bg: #faf9f5;
   --claude-side: #f0eee6;
   --claude-q: #e8e5da;
@@ -2268,137 +2270,6 @@ textarea {
 
 .swatch-auto {
   background: linear-gradient(90deg, #fff 50%, #1c1c1e 50%);
-}
-
-/* ---------- Mobile: iPhone-style Notes ---------- */
-
-.m-notes {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  background: #000;
-  color: var(--text);
-  overflow: hidden;
-}
-
-.m-head {
-  padding: 22px 18px 6px;
-}
-
-.m-head h1 {
-  margin: 0;
-  font-size: 32px;
-  font-weight: 700;
-}
-
-.m-head p {
-  margin: 4px 0 0;
-  color: var(--text-dim);
-}
-
-.m-list,
-.m-note {
-  flex: 1;
-  overflow-y: auto;
-  padding: 0 16px 90px;
-}
-
-.m-group {
-  padding: 18px 4px 6px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-dim);
-}
-
-.m-card {
-  border-radius: 12px;
-  background: #1c1c1e;
-  overflow: hidden;
-}
-
-.m-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
-  text-decoration: none;
-  border-bottom: 1px solid var(--hairline);
-}
-
-.m-item:last-child {
-  border-bottom: 0;
-}
-
-.m-item-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.m-item-title {
-  font-weight: 700;
-  font-size: 15px;
-}
-
-.m-item-preview {
-  color: var(--text-dim);
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.m-chev {
-  color: var(--text-faint);
-  flex: none;
-}
-
-.m-bar {
-  padding: 12px 8px 4px;
-}
-
-.m-back {
-  display: inline-flex;
-  align-items: center;
-  color: #f5c542;
-  font-size: 16px;
-  text-decoration: none;
-}
-
-.m-note {
-  padding-top: 8px;
-}
-
-.m-note .note-body {
-  font-size: 15px;
-}
-
-.m-dock {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 26px;
-  padding: 12px 24px;
-  border-radius: 22px;
-  background: rgba(44, 44, 46, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.m-dock a {
-  display: inline-flex;
-  color: var(--text);
-}
-
-.m-dock-svg {
-  width: 22px;
-  height: 22px;
 }
 
 /* ---------- unified window chrome (sidebar runs to the top) ---------- */
